@@ -28,9 +28,11 @@ If it loads with no signal, the tablet is ready. If it does not, open it once mo
 ## 3. Daily use
 
 - The list shows everyone. Tap a name or its big button to clock in; the button turns green and shows the time. Tap again to clock out.
-- **Add new name** next to the search box adds someone without going into admin.
-- The small number next to Admin is the page version, for example `v1.10`. Next to it, a chip says whether the hours have been sent: see section 8.
-- Admin is the small underlined link at the top left, PIN `1234` to start with. There you can change the clock name, add, edit and remove people, change the PIN, and delete everything.
+- **Add new name** next to the search box adds someone without going into admin. Type the first name and the surname initial.
+- **Help** next to it tells volunteers how to clock in and out, and what to do when something goes wrong.
+- The small number next to Admin is the page version, for example `v1.11`. Next to it, a chip says whether the hours have been sent: see section 8.
+- Admin is the small underlined link at the top left, PIN `1234` to start with. It opens the Admin page: Send, Review, Export and People (add, edit and remove names).
+- Two buttons at the top of the Admin page open the rest. **Help** has the steps for sending and the troubleshooting. **Settings** has the sending settings, the clock name, the PIN and Delete all entries.
 - Change the PIN from the default on a device that the group will use.
 
 ## 4. The hours
@@ -76,11 +78,11 @@ In order, strongest last:
 
 ## 8. The sheet: sending the hours
 
-From January 2027 the tablet sends its sessions to the 2027 Timesheet by itself, into the `Entries` tab, and the month tabs add them up. The Excel export stays: it is the backup, and the fallback when a send is refused.
+From January 2027 the app sends its sessions to the 2027 Timesheet by itself, into the `Entries` tab, and the month tabs add them up. The Excel export stays: it is the backup, and the fallback when a send is refused.
 
 **Set it up once per tablet**
 
-1. Open Admin, enter the PIN, then **Settings for sending**.
+1. Open Admin, enter the PIN, press **Settings**, and find **Sending**.
 2. **Endpoint**: the web app URL, `https://script.google.com/macros/s/AKfy.../exec`. It is the same on every tablet.
 3. **Secret**: the shared secret, the same on every tablet. It is not in the code. Ask Adi, and keep it in a password manager.
 4. **Tablet name**: for example `Tablet 1` or `Kitchen tablet`. It appears in the `device` column of `Entries`, so a wrong tablet is easy to spot.
@@ -118,7 +120,7 @@ A session dated outside the year in `Overview!B2` is refused with `not in the 20
 
 **If the deployment is lost**
 
-1. Open the Sheet, **Extensions**, **Apps Script**. The project holds `setupYear` and the `bridge` file. `Code.gs` is also kept in the vault, in `inbox/clock-in-bridge/`.
+1. Open the Sheet, **Extensions**, **Apps Script**. The project holds `setupYear` and the `bridge` file. `Code.gs` is also kept in the vault, in `projects/fottp-clock-in/clock-in-bridge/`.
 2. Paste `Code.gs` into the `bridge` file and save.
 3. **Project Settings**: time zone London, and Script Properties `SHARED_SECRET`.
 4. **Deploy**, **New deployment**, **Web app**, execute as me, access anyone. Copy the new URL.

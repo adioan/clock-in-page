@@ -9,15 +9,15 @@ Live at https://adioan.github.io/clock-in-page/ (after GitHub Pages is switched 
 ## The screen
 
 - Search box, then the team list. Every row is a name, a large orange button and, while someone is clocked in, the time they arrived.
-- The button is orange ("Tap Here to Clock In") and turns green ("Tap to clock out") when that person is in.
-- "Add new name" next to the search opens a small panel that adds a name to the list.
+- The button is orange ("Tap to clock in") and turns green ("Tap to clock out") when that person is in.
+- "Add new name" next to the search opens a small panel that adds a name to the list. "Help" next to it opens the help for volunteers.
 - A nine second Undo appears after every tap.
 
 ## Admin
 
-`Admin` at the top left, PIN `1234` by default. Change it in Admin, Admin PIN, which asks for the new PIN twice.
+`Admin` at the top left, PIN `1234` by default. Change it in Admin, Settings, Admin PIN, which asks for the new PIN twice.
 
-From there: the clock name, the list of people (add, edit, remove), the Excel export with a period of All time, Today, Past 7 days, Past 30 days or This year, and a way to delete everything.
+The Admin page has sending, review, the Excel export with a period of All time, Today, Past 7 days, Past 30 days or This year, and the list of people (add, edit, remove). Its Settings button opens the sending settings, the clock name, the PIN and a way to delete everything. Its Help button opens the steps for sending and the troubleshooting.
 
 ## The export
 

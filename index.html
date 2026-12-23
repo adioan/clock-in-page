@@ -5,151 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#fffee8">
+<meta name="theme-color" content="#faf9f5">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Friends of Telford Town Park</title>
 <style>
+  /* Look: Adi's HTML page style template, 23 Dec 2026. Light only.
+     Two departures, both on purpose: green marks "clocked in", and inputs
+     have a thin outline so they are easy to find in daylight. */
   :root {
-    --paper: #fffee8;
-    --ink: #151515;
+    --bg: #faf9f5;
+    --fg: #151515;
     --muted: #4d4d44;
-    --chip: #e2e2d3;
+    --box: #e6e3da;
+    --box-deep: #d6d3c9;
     --orange: #ffa94a;
     --coral: #ff6b4a;
     --note: #ffe2b8;
     --green: #2f7a4f;
-    --serif: Georgia, "Times New Roman", Times, serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, "Segoe UI", sans-serif;
+    --side: 16px;
   }
+  /* wider side margins on a tablet, clear of the thumb that holds it */
+  @media (min-width: 560px) { :root { --side: 36px; } }
 
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; min-height: 100%; }
   body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--sans);
     font-size: 17px;
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-text-size-adjust: 100%;
     overscroll-behavior: none;
   }
+  :focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 
   .wrap {
-    max-width: 720px;
+    max-width: calc(720px + 2 * var(--side));
     margin: 0 auto;
-    padding: 24px 18px 28px;
-    display: flex;
-    flex-direction: column;
+    padding: 20px max(var(--side), env(safe-area-inset-right, 0px)) 40px max(var(--side), env(safe-area-inset-left, 0px));
     min-height: 100vh;
   }
 
   /* header */
-  .headrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .headleft { display: flex; align-items: center; gap: 10px; }
-  .version {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    color: var(--muted);
-  }
+  .headrow { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+  .headleft { display: flex; align-items: center; gap: 12px; }
+  .version { font-size: 14px; color: var(--muted); }
   /* the send state, next to the version. Hidden until a tablet is set up. */
   .sync {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    padding: 2px 7px;
-    border: 2px solid var(--ink);
+    padding: 3px 10px;
     border-radius: 6px;
-    background: var(--chip);
+    background: var(--box-deep);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
   }
-  .sync.good { background: var(--green); border-color: var(--green); color: var(--paper); }
+  .sync.good { background: var(--green); color: #fff; }
   .sync.warn { background: var(--note); }
   .sync.bad { background: var(--coral); }
-  .sync.quiet { background: var(--paper); }
+  .sync.quiet { background: var(--box); }
   .sync.setup { display: none; }
-  .clock {
-    margin: 0;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: .06em;
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
+  .clock { margin: 0; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
   h1 {
     font-family: var(--serif);
-    font-size: clamp(30px, 6.4vw, 42px);
-    line-height: 1.1;
-    letter-spacing: -.01em;
-    margin: 10px 0 8px;
+    font-weight: 400;
+    font-size: clamp(34px, 6.6vw, 50px);
+    line-height: 1.12;
+    margin: 20px 0 10px;
+    text-align: center;
     text-wrap: balance;
   }
-  h1 em { font-style: italic; }
-  .lead { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
-  .lead.credit { text-align: right; }
+  h1 em { font-style: normal; }
+  .lead { margin: 0 0 14px; color: var(--muted); font-size: 15px; text-align: right; }
 
   /* search stays in reach while the list scrolls */
-  .findbar { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: 6px 0 14px; }
-  .searchrow { display: flex; align-items: stretch; gap: 8px; }
+  .findbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 16px; }
+  .searchrow { display: flex; align-items: stretch; gap: 10px; }
   .search {
     flex: 1 1 150px;
     min-width: 0;
     font: inherit;
     font-size: 18px;
-    padding: 13px 15px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 12px;
-    outline: none;
+    padding: 12px 18px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 16px;
     appearance: none;
   }
-  .search:focus { outline: 3px solid var(--orange); outline-offset: 2px; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+
+  /* cards */
+  .card { background: var(--box); border-radius: 24px; min-width: 0; }
+  .card.pad { padding: 26px 28px; }
+  .card.pad > * { margin: 0; }
+  .card.pad > * + * { margin-top: 12px; }
+  .card.pad > label.stats + .field { margin-top: 4px; }
 
   /* name list */
-  .card { border: 2px solid var(--ink); border-radius: 14px; background: var(--paper); }
-  .card.pad { padding: 16px 18px; }
-  .card-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
-  .rule { flex: 1; margin: 0; border: 0; border-top: 2px solid var(--ink); }
-
-  .chip {
-    display: inline-block;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--chip);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .chip.coral { background: var(--coral); }
-  .chip.orange { background: var(--orange); }
-
-  .people { list-style: none; margin: 0; padding: 0; }
-  .person-row { border-top: 1px solid var(--chip); }
+  .people { list-style: none; margin: 0; padding: 10px 28px; }
+  /* darker and thicker than the other lines, so each name is easy to follow to its button */
+  .person-row { border-top: 2px solid var(--muted); }
   .person-row:first-child { border-top: 0; }
-  .person {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 12px;
-    padding: 10px 16px;
-  }
+  .person { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 0; }
   .person-name {
     flex: 1 1 120px;
-    min-height: 48px;
+    min-height: 52px;
     display: flex;
     align-items: center;
     padding: 0;
     font: inherit;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 700;
+    line-height: 1.3;
     color: inherit;
     text-align: left;
     background: none;
@@ -160,54 +131,39 @@
     overflow-wrap: anywhere;
   }
   .person-name:active { text-decoration: underline; }
-  .controls { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+  .controls { display: flex; align-items: center; gap: 14px; margin-left: auto; }
   .action {
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     min-height: 52px;
-    min-width: 208px;
-    padding: 13px 18px;
+    width: 212px;
+    padding: 12px 14px;
     text-align: center;
-    color: var(--ink);
+    color: var(--fg);
     background: var(--orange);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
+    border: 0;
+    border-radius: 16px;
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
   }
   .action:active { transform: translateY(1px); }
-  .action.in { background: var(--green); border-color: var(--green); color: #fff; }
-  .intime {
-    display: inline-flex;
-    align-items: center;
-    min-height: 50px;
-    padding: 12px 13px;
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    white-space: nowrap;
-  }
-  .listempty { padding: 20px 16px; color: var(--muted); font-size: 15px; }
+  .action.in { background: var(--green); color: #fff; }
+  /* the time sits left of the button, so every button lines up */
+  .intime { order: -1; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .listempty { padding: 18px 0; color: var(--muted); }
 
-  /* footer */
   .linkbtn {
-    font-family: var(--mono);
-    font-size: 11px;
+    font: inherit;
+    font-size: 16px;
     font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--ink);
+    color: var(--fg);
     background: none;
     border: 0;
-    padding: 8px 2px;
+    padding: 9px 4px 9px 0;
     text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
     touch-action: manipulation;
   }
@@ -216,36 +172,38 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 70px;
+    bottom: 40px;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 16px;
     width: max-content;
-    max-width: min(94vw, 560px);
-    padding: 12px 16px;
-    background: var(--ink);
-    color: var(--paper);
-    border-radius: 12px;
-    font-size: 15px;
+    max-width: min(92vw, 560px);
+    padding: 12px 22px;
+    background: var(--fg);
+    color: var(--bg);
+    border-radius: 16px;
+    font-size: 16px;
     z-index: 40;
   }
   .toast-text { flex: 1; }
   .toast-undo {
     font: inherit;
-    font-family: var(--mono);
-    font-size: 12px;
     font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--paper);
+    color: inherit;
     background: none;
     border: 0;
-    padding: 6px 2px;
+    padding: 8px 4px;
     text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
     touch-action: manipulation;
   }
+  .sheet-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .steps { padding-left: 26px; display: grid; gap: 8px; }
+  .qa { border-top: 1px solid var(--box-deep); padding-top: 12px; }
+  .card.pad .qa p { margin: 0; }
+  .toast-undo:focus-visible { outline-color: var(--bg); }
 
   /* admin */
   .overlay {
@@ -253,73 +211,81 @@
     inset: 0;
     z-index: 60;
     overflow: auto;
-    padding: 20px 18px 48px;
-    background: var(--paper);
+    padding: 28px var(--side) 56px;
+    background: var(--bg);
     -webkit-overflow-scrolling: touch;
   }
-  .overlay.center { display: flex; align-items: center; justify-content: center; padding: 18px; }
-  .modal { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 14px; }
-  .sheet { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .overlay.center { display: flex; align-items: center; justify-content: center; }
+  .modal { width: 100%; max-width: 460px; display: grid; gap: 20px; }
+  .sheet { max-width: 720px; margin: 0 auto; display: grid; gap: 24px; }
+  #adminBody, .page { display: grid; gap: 24px; min-width: 0; }
   .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .sheet-head h2 { font-family: var(--serif); font-size: 26px; margin: 0; letter-spacing: -.01em; }
-  h3 { font-family: var(--serif); font-size: 21px; margin: 0 0 4px; letter-spacing: -.01em; }
-  .card.pad p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card.pad > * + * { margin-top: 10px; }
+  .sheet-head h2 { font-family: var(--serif); font-weight: 400; font-size: 36px; line-height: 1.2; margin: 0; }
+  h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.2; margin: 0; }
 
   .field {
     width: 100%;
     font: inherit;
-    font-size: 16px;
-    padding: 11px 13px;
-    color: var(--ink);
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    border-radius: 10px;
-    outline: none;
+    padding: 10px 14px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--muted);
+    border-radius: 12px;
     resize: vertical;
   }
-  .field:focus { outline: 3px solid var(--orange); outline-offset: 2px; }
 
+  /* beige on the page, cream inside a beige card */
   .btn {
     font: inherit;
-    font-size: 15px;
     font-weight: 700;
-    padding: 11px 16px;
-    background: var(--ink);
-    color: #fff;
-    border: 2px solid var(--ink);
-    border-radius: 10px;
+    padding: 11px 24px;
+    background: var(--box);
+    color: var(--fg);
+    border: 0;
+    border-radius: 16px;
     cursor: pointer;
     touch-action: manipulation;
     white-space: nowrap;
   }
-  .btn.ghost { background: var(--paper); color: var(--ink); }
-  .btn.small { padding: 7px 12px; font-size: 13px; }
-  .btn.coral { background: var(--coral); color: var(--ink); }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn:active { background: var(--box-deep); }
+  .card .btn { background: var(--bg); }
+  .card .btn.ghost { background: var(--box-deep); }
+  .card .btn.coral { background: var(--coral); }
+  .btn.small { padding: 9px 18px; font-size: 16px; }
+  .btn:disabled { color: var(--muted); opacity: .6; cursor: default; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .row > .grow { flex: 1; min-width: 150px; }
 
-  .list { display: flex; flex-direction: column; }
-  .admin-person { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--chip); }
+  .list { display: grid; }
+  .admin-person { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--box-deep); min-width: 0; }
   .admin-person:first-child { border-top: 0; }
-  .admin-person .name { flex: 1; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+  .admin-person .name { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
   .admin-person .field { flex: 1; min-width: 0; }
   /* review rows: two snug time boxes and two buttons, and room to wrap on a phone */
   #reviewList .admin-person { flex-wrap: wrap; }
-  #reviewList .field { flex: 0 0 92px; width: 92px; min-width: 0; }
+  #reviewList .field { flex: 0 0 148px; width: 148px; }
   #reviewList .name { flex: 1 0 100%; }
 
-  .msg {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .06em;
-    color: var(--ink);
-    min-height: 1.1em;
+  .msg { font-weight: 700; font-size: 16px; }
+  .msg:empty { display: none; }
+  .msg { overflow-wrap: anywhere; }
+  .msg.bad { width: fit-content; background: var(--coral); border-radius: 6px; padding: 4px 12px; }
+  .stats { font-size: 15px; font-weight: 400; color: var(--muted); }
+  label.stats { display: block; font-weight: 700; color: var(--fg); }
+  .note { background: var(--note); border-radius: 12px; padding: 8px 16px; font-size: 16px; }
+
+  @media (max-width: 440px) {
+    .card.pad { padding: 18px 16px 20px; }
+    .people { padding: 6px 16px; }
+    .btn { padding: 11px 16px; }
+    .btn.small { padding: 9px 13px; }
+    h3 { font-size: 23px; }
+    .sheet-head { flex-wrap: wrap; }
+    .searchrow { flex-wrap: wrap; }
+    .search { flex-basis: 100%; }
+    .searchrow .btn { flex: 1 1 auto; }
+    #reviewList .field { flex: 1 1 40%; width: auto; padding: 10px; }
   }
-  .msg.bad { display: inline-block; background: var(--coral); border-radius: 6px; padding: 2px 8px; }
-  .stats { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .note { background: var(--note); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -342,15 +308,11 @@
     <div class="searchrow">
       <input id="search" class="search" type="search" placeholder="Search name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search name">
       <button class="btn" id="addNameBtn" type="button">Add new name</button>
+      <button class="btn" id="helpBtn" type="button">Help</button>
     </div>
   </div>
 
   <section class="card" aria-label="Names">
-    <div class="card-top">
-      <span class="chip">Team</span>
-      <hr class="rule">
-      <span class="chip" id="teamCount">0</span>
-    </div>
     <ul class="people" id="peopleList"></ul>
   </section>
 
@@ -369,7 +331,7 @@
     </div>
     <div class="card pad">
       <p>The name goes straight onto the clock list.</p>
-      <input class="field" id="quickName" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Full name">
+      <input class="field" id="quickName" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="First name and surname initial">
       <div class="row">
         <button class="btn" id="quickAdd" type="button">Add to list</button>
       </div>
@@ -378,11 +340,52 @@
   </div>
 </div>
 
+<div class="overlay" id="helpOverlay" role="dialog" aria-labelledby="helpTitle" hidden>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="helpTitle">Help</h2>
+      <button class="btn small" id="helpClose" type="button">Close</button>
+    </div>
+    <div class="card pad">
+      <h3>Clocking in and out</h3>
+      <div class="qa">
+        <p><strong>To clock in</strong></p>
+        <p>Tap your name or its button. The button turns green and shows the time.</p>
+      </div>
+      <div class="qa">
+        <p><strong>To clock out</strong></p>
+        <p>Tap your name again.</p>
+      </div>
+      <div class="qa">
+        <p><strong>Your name is not in the list</strong></p>
+        <p>Type it in the search box. If it is still not there, tap Add new name. Type your first name and the first letter of your surname.</p>
+      </div>
+      <div class="qa">
+        <p><strong>You tapped the wrong name</strong></p>
+        <p>Tap it again straight away. A few seconds counts as 0 hours.</p>
+      </div>
+      <div class="qa">
+        <p><strong>You forgot to clock out</strong></p>
+        <p>Tell the person running the session. They can set the right time.</p>
+      </div>
+      <div class="qa">
+        <p><strong>Anything else</strong></p>
+        <p>Tell the person running the session. Never clear the browser data on this tablet. It deletes the hours.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="adminOverlay" hidden>
   <div class="sheet">
     <div class="sheet-head">
-      <h2>Admin</h2>
-      <button class="btn ghost small" id="adminClose" type="button">Close</button>
+      <h2 id="adminTitle">Admin</h2>
+      <div class="sheet-actions">
+        <button class="btn small" id="adminHelpBtn" type="button" hidden>Help</button>
+        <button class="btn small" id="settingsBtn" type="button" hidden>Settings</button>
+        <button class="btn small" id="adminBack" type="button" hidden>Back to Admin</button>
+        <button class="btn small" id="adminClose" type="button">Close</button>
+      </div>
     </div>
 
     <div class="card pad" id="lockView">
@@ -393,18 +396,10 @@
         <button class="btn" id="pinOk" type="button">Unlock</button>
       </div>
       <p class="msg bad" id="pinErr" hidden>Wrong PIN</p>
-      <p class="stats">Default PIN is 1234. You can change it below.</p>
     </div>
 
     <div id="adminBody" hidden>
-      <div class="card pad">
-        <h3>To send the hours</h3>
-        <p>1. Open Review below. Fix any session marked auto-closed: set the time the person really left, or confirm it as it is.<br>
-          2. Turn on the hotspot and connect the tablet.<br>
-          3. This page sends by itself. You can also press <strong>Send now</strong>.<br>
-          4. Wait for "sessions sent". Anything red or amber: read Troubleshooting at the bottom of this page.</p>
-      </div>
-
+      <div class="page" id="sendPage">
       <div class="card pad">
         <h3>Send</h3>
         <p class="stats" id="syncCount">0 waiting</p>
@@ -417,14 +412,43 @@
 
       <div class="card pad">
         <h3>Review</h3>
-        <p>A session held here is not sent until you confirm it. The app guesses the clock-out when someone is still clocked in at midnight, so the guess must be checked or corrected.</p>
+        <p>Sessions here are not sent until you confirm them. If someone is still clocked in at midnight, the app guesses their clock-out time. Check the guess, and correct it if it is wrong.</p>
         <div class="list" id="reviewList"></div>
         <p class="stats" id="reviewEmpty">Nothing to review.</p>
       </div>
 
       <div class="card pad">
-        <h3>Settings for sending</h3>
-        <p>Set this once on each tablet. The endpoint and the secret come from the Apps Script deployment.</p>
+        <h3>Export</h3>
+        <label class="stats" for="exportPeriod">Period</label>
+        <select class="field" id="exportPeriod">
+          <option value="all">All time</option>
+          <option value="today">Today</option>
+          <option value="week">Past 7 days</option>
+          <option value="month">Past 30 days</option>
+          <option value="year">This year</option>
+        </select>
+        <div class="row">
+          <button class="btn" id="exportXlsx" type="button">Export Excel (.xlsx)</button>
+          <button class="btn ghost" id="exportCsv" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card pad">
+        <h3>People</h3>
+        <p>Add a name, or paste a list with one name per line.</p>
+        <textarea class="field" id="newNames" rows="3" placeholder="One name per line"></textarea>
+        <div class="row">
+          <button class="btn" id="addBtn" type="button">Add to list</button>
+          <span class="stats" id="counts"></span>
+        </div>
+        <p class="msg" id="peopleMsg"></p>
+        <div class="list" id="adminPeople"></div>
+      </div>
+      </div>
+      <div class="page" id="settingsPage" hidden>
+      <div class="card pad">
+        <h3>Sending</h3>
+        <p>Set this once on each tablet. The endpoint is the web address the hours go to. The secret is the shared password. Both are the same on every tablet. Ask Adi if you do not have the secret.</p>
         <label class="stats" for="syncEndpoint">Endpoint</label>
         <input class="field" id="syncEndpoint" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
         <label class="stats" for="syncSecret">Secret</label>
@@ -449,34 +473,6 @@
       </div>
 
       <div class="card pad">
-        <h3>People</h3>
-        <p>Add a name, or paste a list with one name per line.</p>
-        <textarea class="field" id="newNames" rows="3" placeholder="One name per line"></textarea>
-        <div class="row">
-          <button class="btn" id="addBtn" type="button">Add to list</button>
-          <span class="stats" id="counts"></span>
-        </div>
-        <p class="msg" id="peopleMsg"></p>
-        <div class="list" id="adminPeople"></div>
-      </div>
-
-      <div class="card pad">
-        <h3>Export</h3>
-        <label class="stats" for="exportPeriod">Period</label>
-        <select class="field" id="exportPeriod">
-          <option value="all">All time</option>
-          <option value="today">Today</option>
-          <option value="week">Past 7 days</option>
-          <option value="month">Past 30 days</option>
-          <option value="year">This year</option>
-        </select>
-        <div class="row">
-          <button class="btn" id="exportXlsx" type="button">Export Excel (.xlsx)</button>
-          <button class="btn ghost" id="exportCsv" type="button">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="card pad">
         <h3>Admin PIN</h3>
         <p>Use 4 to 12 digits.</p>
         <div class="row">
@@ -490,24 +486,59 @@
       </div>
 
       <div class="card pad">
-        <h3>Danger zone</h3>
+        <h3>Delete entries</h3>
         <p class="note">Deleting all entries cannot be undone. Export first if you need the history.</p>
         <div class="row">
           <button class="btn coral" id="wipeBtn" type="button">Delete all entries</button>
         </div>
         <p class="msg" id="wipeMsg"></p>
       </div>
-
+      </div>
+      <div class="page" id="adminHelpPage" hidden>
+      <div class="card pad">
+        <h3>To send the hours</h3>
+        <ol class="steps">
+          <li>Look at Review on the Admin page. Fix any session marked auto-closed: set the time the person really left, or confirm it.</li>
+          <li>Turn on a hotspot and connect the tablet.</li>
+          <li>The app sends by itself. You can also press <strong>Send now</strong>.</li>
+          <li>Wait for the message that the sessions are sent. If you see anything red or amber, read Troubleshooting below.</li>
+        </ol>
+      </div>
       <div class="card pad">
         <h3>Troubleshooting</h3>
-        <p><strong>"Needs review: name, date"</strong> Someone was still clocked in at midnight, so the app clocked them out at the end of that day. That time is almost certainly wrong. Open Review, set the real time, then press Send now.</p>
-        <p><strong>"Offline" or nothing happens</strong> Check the hotspot is on and the tablet is connected. Open the page again. Wait one minute.</p>
-        <p><strong>"Auth error"</strong> The secret is wrong or has changed. Go to Settings, type the secret again. Ask Adi if you do not have it.</p>
-        <p><strong>"Names are not in Overview"</strong> The hours are saved, but they will not show in the right row. Open the Sheet, go to Entries, and correct each red name to match Overview exactly. Then the hours move by themselves.</p>
-        <p><strong>"1 not sent: reason"</strong> The time was wrong. Correct it in Review, or discard it. Then press Send now.</p>
-        <p><strong>A waiting line in amber</strong> Hours are only on this tablet. Connect and send soon. Press Export Excel as a backup.</p>
-        <p><strong>Server error, or it keeps failing</strong> Wait a few minutes and press Send now. If it still fails after three tries, press Export Excel and tell Adi.</p>
-        <p><strong>Never</strong> clear the browser data on the tablet. It deletes the hours that are not sent.</p>
+      <div class="qa">
+        <p><strong>"Needs review: name, date"</strong></p>
+        <p>Someone was still clocked in at midnight, so the app clocked them out at the end of that day. That time is almost certainly wrong. Open Review, set the real time, then press Send now.</p>
+      </div>
+      <div class="qa">
+        <p><strong>"Offline", or nothing happens</strong></p>
+        <p>Check the hotspot is on and the tablet is connected. Open the page again. Wait one minute.</p>
+      </div>
+      <div class="qa">
+        <p><strong>"Auth error"</strong></p>
+        <p>The secret is wrong or has changed. Go to Settings and type the secret again. Ask Adi if you do not have it.</p>
+      </div>
+      <div class="qa">
+        <p><strong>"Names are not in Overview"</strong></p>
+        <p>The hours are saved, but they will not show in the right row. Open the Sheet, go to Entries, and correct each red name to match Overview exactly. Then the hours move by themselves.</p>
+      </div>
+      <div class="qa">
+        <p><strong>"1 not sent"</strong></p>
+        <p>The time was wrong. Correct it in Review, or discard it. Then press Send now.</p>
+      </div>
+      <div class="qa">
+        <p><strong>"Waiting since" and a date, in amber</strong></p>
+        <p>Hours are only on this tablet. Connect and send soon. Press Export Excel as a backup.</p>
+      </div>
+      <div class="qa">
+        <p><strong>Server error, or it keeps failing</strong></p>
+        <p>Wait a few minutes and press Send now. If it still fails after three tries, press Export Excel and tell Adi.</p>
+      </div>
+      <div class="qa">
+        <p><strong>Never clear the browser data on the tablet</strong></p>
+        <p>It deletes the hours that are not sent.</p>
+      </div>
+      </div>
       </div>
     </div>
   </div>
@@ -520,7 +551,7 @@
   var STORE_KEY = 'timeclock.v1';
   var SYNC_KEY = 'timeclock.sync.v1';
   var DEFAULT_PIN = '1234';
-  var APP_VERSION = '1.10';
+  var APP_VERSION = '1.11';
   var DEFAULT_TITLE = 'Friends of Telford Town Park';
   var SEND_TIMEOUT = 15000;   /* the first call after a quiet spell takes about 4 seconds */
 
@@ -528,7 +559,6 @@
   var sync = loadSync();
 
   var peopleListEl = document.getElementById('peopleList');
-  var teamCountEl = document.getElementById('teamCount');
   var searchEl = document.getElementById('search');
   var nowDateEl = document.getElementById('nowDate');
   var nowTimeEl = document.getElementById('nowTime');
@@ -550,6 +580,7 @@
   var clockNameEl = document.getElementById('clockName');
   var periodEl = document.getElementById('exportPeriod');
   var addOverlayEl = document.getElementById('addOverlay');
+  var helpOverlayEl = document.getElementById('helpOverlay');
   var quickNameEl = document.getElementById('quickName');
   var quickMsgEl = document.getElementById('quickMsg');
   var syncStateEl = document.getElementById('syncState');
@@ -745,7 +776,7 @@
 
     var empty;
     if (state.people.length === 0) {
-      empty = 'No names yet. Open Admin, paste your team of names, and they will appear here.';
+      empty = 'No names yet. Tap Add new name, or open Admin to paste a list.';
     } else if (shown === 0) {
       empty = 'No name matches "' + searchEl.value.trim() + '". Check the spelling, or clear the search.';
     }
@@ -758,7 +789,6 @@
 
     peopleListEl.textContent = '';
     peopleListEl.appendChild(frag);
-    teamCountEl.textContent = String(state.people.length);
   }
 
   function buildRow(person, last) {
@@ -783,7 +813,7 @@
     action.type = 'button';
     action.className = 'action' + (isIn ? ' in' : '');
     action.setAttribute('data-person', person.id);
-    action.textContent = isIn ? 'Tap to clock out' : 'Tap Here to Clock In';
+    action.textContent = isIn ? 'Tap to clock out' : 'Tap to clock in';
     action.addEventListener('click', function () { punch(person.id); });
     controls.appendChild(action);
 
@@ -874,11 +904,39 @@
     }
   }
 
+  /* Admin has three pages behind the one PIN: hours and people, settings, and help. */
+  function showAdminPage(page) {
+    var open = adminBodyEl.hidden === false;
+    document.getElementById('sendPage').hidden = page !== 'send';
+    document.getElementById('settingsPage').hidden = page !== 'settings';
+    document.getElementById('adminHelpPage').hidden = page !== 'help';
+    document.getElementById('adminTitle').textContent =
+      page === 'settings' ? 'Settings' : page === 'help' ? 'Admin help' : 'Admin';
+    document.getElementById('adminHelpBtn').hidden = !open || page !== 'send';
+    document.getElementById('settingsBtn').hidden = !open || page !== 'send';
+    document.getElementById('adminBack').hidden = !open || page === 'send';
+    overlayEl.scrollTop = 0;
+  }
+
+  function openHelp() {
+    helpOverlayEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    helpOverlayEl.scrollTop = 0;
+    document.getElementById('helpClose').focus();
+  }
+
+  function closeHelp() {
+    helpOverlayEl.hidden = true;
+    document.body.style.overflow = '';
+  }
+
   function closeAdmin() {
     overlayEl.hidden = true;
     document.body.style.overflow = '';
     lockViewEl.hidden = false;
     adminBodyEl.hidden = true;
+    showAdminPage('send');
+    setMsg(syncSetMsgEl, '');
     pinInputEl.value = '';
     pinErrEl.hidden = true;
     editingPersonId = null;
@@ -893,6 +951,7 @@
     if (pinInputEl.value === state.pin) {
       lockViewEl.hidden = true;
       adminBodyEl.hidden = false;
+      showAdminPage('send');
       pinInputEl.value = '';
       pinErrEl.hidden = true;
       renderTitle();
@@ -1451,7 +1510,7 @@
   }
 
   function errorText(code) {
-    if (code === 'auth') return 'Auth error. The secret is wrong or has changed. Set it in Settings, then press Send now.';
+    if (code === 'auth') return 'Auth error. The secret is wrong or has changed. Type it again in Settings, then press Send now.';
     if (code === 'net') return 'No reply from the script. Check the connection and press Send now. Nothing is lost.';
     if (code === 'tooMany') return 'Too many sessions in one go. Press Send now again to send the rest.';
     if (code === 'busy') return 'The script is busy with another tablet. Press Send now in a moment.';
@@ -1616,7 +1675,7 @@
     var device = String(syncDeviceEl.value || '').trim().slice(0, 40);
 
     if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(endpoint)) {
-      setMsg(syncSetMsgEl, 'That does not look like a web app URL. It ends in /exec and starts https://script.google.com/macros/s/', true);
+      setMsg(syncSetMsgEl, 'That address is not right. It must start with https://script.google.com/macros/s/ and end with /exec.', true);
       return;
     }
     if (endpoint && !secret) {
@@ -1649,7 +1708,7 @@
       } else if (reply && reply.error === 'net') {
         setMsg(syncSetMsgEl, 'No reply. Check the endpoint and the connection.', true);
       } else {
-        setMsg(syncSetMsgEl, 'The script answered with ' + ((reply && reply.error) || 'something odd') + '.', true);
+        setMsg(syncSetMsgEl, 'The script answered with ' + ((reply && reply.error) || 'an unknown error') + '.', true);
       }
     });
   }
@@ -2028,6 +2087,11 @@
     if (e.key === 'Enter') { e.preventDefault(); addNameFromDialog(quickNameEl.value); }
   });
   document.getElementById('adminClose').addEventListener('click', closeAdmin);
+  document.getElementById('helpBtn').addEventListener('click', openHelp);
+  document.getElementById('helpClose').addEventListener('click', closeHelp);
+  document.getElementById('adminHelpBtn').addEventListener('click', function () { showAdminPage('help'); });
+  document.getElementById('settingsBtn').addEventListener('click', function () { showAdminPage('settings'); });
+  document.getElementById('adminBack').addEventListener('click', function () { showAdminPage('send'); });
   document.getElementById('pinOk').addEventListener('click', tryUnlock);
   pinInputEl.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') tryUnlock();
@@ -2044,6 +2108,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!addOverlayEl.hidden) closeAddDialog();
+    else if (!helpOverlayEl.hidden) closeHelp();
+    else if (!overlayEl.hidden && !document.getElementById('adminBack').hidden) showAdminPage('send');
     else if (!overlayEl.hidden) closeAdmin();
   });
 
@@ -2068,7 +2134,7 @@
     }, 60000);
   }
 
-  if (state.people.length === 0) showToast('No names yet. Use Add new name to start the list.', null);
+  if (state.people.length === 0) showToast('No names yet. Tap Add new name to start the list.', null);
 
   /* Offline shell, only when served over https (GitHub Pages). Ignored on file:// */
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
@@ -2082,7 +2148,7 @@
      localStorage, so replacing the page never touches the clocked hours. */
   function checkForNewVersion() {
     if (typeof navigator === 'undefined' || navigator.onLine === false) return;
-    if (!overlayEl.hidden || !addOverlayEl.hidden) return;  /* never reload mid admin */
+    if (!overlayEl.hidden || !addOverlayEl.hidden || !helpOverlayEl.hidden) return;  /* never reload mid admin */
     fetch('index.html', { cache: 'no-store' }).then(function (res) {
       return res && res.ok ? res.text() : '';
     }).then(function (text) {
