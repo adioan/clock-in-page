@@ -110,10 +110,10 @@
   /* darker and thicker than the other lines, so each name is easy to follow to its button */
   .person-row { border-top: 2px solid var(--muted); }
   .person-row:first-child { border-top: 0; }
-  .person { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 10px 0; }
+  .person { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 5px 0; }
   .person-name {
     flex: 1 1 120px;
-    min-height: 52px;
+    min-height: 48px;
     display: flex;
     align-items: center;
     padding: 0;
@@ -136,9 +136,9 @@
     font: inherit;
     font-size: 16px;
     font-weight: 700;
-    min-height: 52px;
+    min-height: 48px;   /* the smallest size that is easy to tap */
     width: 212px;
-    padding: 12px 14px;
+    padding: 10px 14px;
     text-align: center;
     color: var(--fg);
     background: var(--orange);
@@ -277,6 +277,7 @@
   @media (max-width: 440px) {
     .card.pad { padding: 18px 16px 20px; }
     .people { padding: 6px 16px; }
+    .person-name { min-height: 36px; }
     .btn { padding: 11px 16px; }
     .btn.small { padding: 9px 13px; }
     h3 { font-size: 23px; }
@@ -551,7 +552,7 @@
   var STORE_KEY = 'timeclock.v1';
   var SYNC_KEY = 'timeclock.sync.v1';
   var DEFAULT_PIN = '1234';
-  var APP_VERSION = '1.11';
+  var APP_VERSION = '1.12';
   var DEFAULT_TITLE = 'Friends of Telford Town Park';
   var SEND_TIMEOUT = 15000;   /* the first call after a quiet spell takes about 4 seconds */
 

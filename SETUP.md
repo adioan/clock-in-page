@@ -30,7 +30,7 @@ If it loads with no signal, the tablet is ready. If it does not, open it once mo
 - The list shows everyone. Tap a name or its big button to clock in; the button turns green and shows the time. Tap again to clock out.
 - **Add new name** next to the search box adds someone without going into admin. Type the first name and the surname initial.
 - **Help** next to it tells volunteers how to clock in and out, and what to do when something goes wrong.
-- The small number next to Admin is the page version, for example `v1.11`. Next to it, a chip says whether the hours have been sent: see section 8.
+- The small number next to Admin is the page version, for example `v1.12`. Next to it, a chip says whether the hours have been sent: see section 8.
 - Admin is the small underlined link at the top left, PIN `1234` to start with. It opens the Admin page: Send, Review, Export and People (add, edit and remove names).
 - Two buttons at the top of the Admin page open the rest. **Help** has the steps for sending and the troubleshooting. **Settings** has the sending settings, the clock name, the PIN and Delete all entries.
 - Change the PIN from the default on a device that the group will use.
