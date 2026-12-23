@@ -25,10 +25,10 @@ An `.xlsx` with three sheets. Hours are a real formula, `ROUND((D2-C2)*96,0)/4`,
 
 ## Where the data lives
 
-In the browser on the device, under `localStorage` key `timeclock.v1`. Nothing is sent anywhere and nothing is stored in this repository. That also means:
+In the browser on the device, under `localStorage` key `timeclock.v1`. If sending is set up on a tablet, finished sessions also go to a spreadsheet on the charity's cloud storage: the name, the clock-in and clock-out times, and the tablet's name. Until it is set up, nothing leaves the tablet. No names or hours are stored in this repository. That also means:
 
 - each tablet has its own list and its own records;
-- clearing the browser data deletes the records;
+- clearing the browser data deletes the records on that tablet, including any hours not sent yet;
 - moving to a different address (`file://` to the live URL, for example) starts an empty list;
 - export to Excel regularly if the hours matter.
 
